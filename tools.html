@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poring Club - Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: #1f2937;
+            color: #f3f4f6;
+        }
+        .dropdown-menu {
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+            transform-origin: top right;
+        }
+        .nav-link.active {
+            background-color: #374151;
+            color: #ffffff;
+        }
+        .mobile-link.active {
+            background-color: #374151;
+            color: #ffffff;
+        }
+        .calc-input {
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            color: #f3f4f6;
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            width: 100%;
+        }
+        .calc-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px #6366f1;
+        }
+        .calc-button {
+            background-color: #4f46e5;
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+            line-height: 1.25rem;
+        }
+        .calc-button:hover {
+            background-color: #4338ca;
+        }
+        .calc-input:disabled {
+            background-color: #4b5563;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .calc-button:disabled {
+            background-color: #374151;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .calc-result {
+            background-color: #111827;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .calc-final-result {
+            background-color: #166534;
+            border: 1px solid #22c55e;
+            color: #ffffff;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="app" class="flex flex-col min-h-screen">
+    <nav class="bg-gray-900 shadow-lg sticky top-0 z-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="flex items-center space-x-2 text-white">
+                            <img src="images/poring_club-removebg-preview.png" alt="Poring Club Logo" class="h-16 w-auto"> <!-- UPDATED: h-16 --><span class="font-bold text-xl tracking-wide">Poring Club</span>
+                        </a>
+                    </div>
+
+                    <div class="hidden md:flex md:items-center md:space-x-4">
+                        <div class="relative nav-item">
+                            <button class="nav-link flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white" data-target="wardrobe-menu">
+                                <span>Wardrobe</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                            </button>
+                            <div id="wardrobe-menu" class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-gray-800 rounded-md shadow-lg py-1 z-50">
+                                <a href="wardrobe.html#headwear" class="dropdown-link">Headwear</a>
+                                <a href="wardrobe.html#facewear" class="dropdown-link">Facewear</a>
+                                <a href="wardrobe.html#mouthwear" class="dropdown-link">Mouthwear</a>
+                                <a href="wardrobe.html#costume" class="dropdown-link">Costume</a>
+                                <a href="wardrobe.html#myth" class="dropdown-link">Myth</a>
+                                <a href="wardrobe.html#hairstyle" class="dropdown-link">Hairstyle</a>
+                                <a href="wardrobe.html#eye" class="dropdown-link">Eye Beauty</a>
+                                <a href="wardrobe.html#ears" class="dropdown-link">Ears</a>
+                                <a href="wardrobe.html#tail" class="dropdown-link">Tail</a>
+                            </div>
+                        </div>
+
+                        <div class="relative nav-item">
+                            <button class="nav-link flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white" data-target="npc-menu">
+                                <span>NPC Affinity</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                            </button>
+                            <div id="npc-menu" class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-gray-800 rounded-md shadow-lg py-1 z-50">
+                                <a href="npc.html#all" class="dropdown-link">All Citizens</a>
+                                <a href="npc.html#freeport" class="dropdown-link">Free Port</a>
+                                <a href="npc.html#oceanflower" class="dropdown-link">Ocean Flower Island</a>
+                                <a href="npc.html#malangdo" class="dropdown-link">Malangdo</a>
+                                <a href="npc.html#prantera" class="dropdown-link">Prontera</a>
+                                <a href="npc.html#payon" class="dropdown-link">Payon</a>
+                                <a href="npc.html#alberta" class="dropdown-link">Alberta</a>
+                                <a href="npc.html#brunos" class="dropdown-link">Brunos</a>
+                                <a href="npc.html#nyan" class="dropdown-link">Nyan Institute</a>
+                            </div>
+                        </div>
+
+                        <div class="relative nav-item">
+                            <button class="nav-link active flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white" data-target="tools-menu">
+                                <span>Tools</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                            </button>
+                            <div id="tools-menu" class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-gray-800 rounded-md shadow-lg py-1 z-50">
+                                <a href="tools.html#calculator" class="dropdown-link">PDEF/MDEF Calculator</a>
+                            </div>
+                        </div>
+
+                        <button id="music-toggle" class="p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700" title="Toggle Music">
+                            <i data-lucide="volume-x" class="w-5 h-5"></i></button>
+
+                    </div>
+
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-music-toggle-btn" class="p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700" title="Toggle Music">
+                            <i data-lucide="volume-x" class="w-5 h-5"></i>
+                        </button>
+                        <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                            <i data-lucide="menu" class="h-6 w-6"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <a href="#" class="mobile-dropdown-toggle" data-target="mobile-wardrobe">Wardrobe <i data-lucide="chevron-down" class="w-4 h-4 inline-block"></i></a>
+                    <div id="mobile-wardrobe" class="hidden pl-4">
+                        <a href="wardrobe.html#headwear" class="mobile-link">Headwear</a>
+                        <a href="wardrobe.html#facewear" class="mobile-link">Facewear</a>
+                        <a href="wardrobe.html#mouthwear" class="mobile-link">Mouthwear</a>
+                        <a href="wardrobe.html#costume" class="mobile-link">Costume</a>
+                        <a href="wardrobe.html#myth" class="mobile-link">Myth</a>
+                        <a href="wardrobe.html#hairstyle" class="mobile-link">Hairstyle</a>
+                        <a href="wardrobe.html#eye" class="mobile-link">Eye Beauty</a>
+                        <a href="wardrobe.html#ears" class="mobile-link">Ears</a>
+                        <a href="wardrobe.html#tail" class="dropdown-link">Tail</a>
+                    </div>
+                    
+                    <a href="#" class="mobile-dropdown-toggle" data-target="mobile-npc">NPC Affinity <i data-lucide="chevron-down" class="w-4 h-4 inline-block"></i></a>
+                    <div id="mobile-npc" class="hidden pl-4">
+                        <a href="npc.html#all" class="mobile-link">All Citizens</a>
+                        <a href="npc.html#freeport" class="mobile-link">Free Port</a>
+                        <a href="npc.html#oceanflower" class="mobile-link">Ocean Flower Island</a>
+                        <a href="npc.html#malangdo" class="mobile-link">Malangdo</a>
+                        <a href="npc.html#prantera" class="mobile-link">Prontera</a>
+                        <a href="npc.html#payon" class="mobile-link">Payon</a>
+                        <a href="npc.html#alberta" class="mobile-link">Alberta</a>
+                        <a href="npc.html#brunos" class="mobile-link">Brunos</a>
+                        <a href="npc.html#nyan" class="mobile-link">Nyan Institute</a>
+                    </div>
+
+                    <a href="#" class="mobile-dropdown-toggle active" data-target="mobile-tools">Tools <i data-lucide="chevron-down" class="w-4 h-4 inline-block"></i></a>
+                    <div id="mobile-tools" class="hidden pl-4">
+                        <a href="tools.html#calculator" class="mobile-link">PDEF/MDEF Calculator</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="flex-grow container mx-auto p-4 md:p-8">
+            
+            <div id="page-tools">
+                
+                <h2 id="page-title" class="text-2xl font-bold mb-4">PDEF/MDEF Calculator</h2>
+                
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                    <div class="lg:col-span-2 bg-gray-900 p-6 rounded-lg shadow-lg">
+                        <div class="space-y-8">
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-4">
+                                    <h3 class="text-xl font-semibold text-white">PDEF Calculator</h3>
+                                    
+                                    <div class="space-y-2 p-4 border border-gray-700 rounded-lg">
+                                        <h4 class="text-lg font-medium text-indigo-300">Step 1: Your Effective PDEF</h4>
+                                        <div>
+                                            <label for="pdef" class="block text-sm font-medium text-gray-300 mb-1">Equipment PDEF</label>
+                                            <input type="number" step="any" id="pdef" name="pdef" min="0" placeholder="e.g., 150" class="calc-input" required>
+                                        </div>
+                                        <div>
+                                            <label for="pdef_percent" class="block text-sm font-medium text-gray-300 mb-1">Equipment PDEF %</label>
+                                            <input type="number" step="any" id="pdef_percent" name="pdef_percent" min="-99.99" placeholder="e.g., 10" class="calc-input" required>
+                                        </div>
+                                        <button id="calc-pdef-effective" class="calc-button w-full !bg-indigo-700 hover:!bg-indigo-800 text-sm py-2">Calculate Effective PDEF Only</button>
+                                        <div class="calc-result">
+                                            <span class="text-gray-400">Effective PDEF:</span>
+                                            <span id="pdef-result" class="text-white">...</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <fieldset id="pdef-step-2" class="space-y-2 p-4 border border-gray-700 rounded-lg" disabled>
+                                        <h4 class="text-lg font-medium text-indigo-300">Step 2: PDEF vs. Enemy</h4>
+                                        
+                                        <div>
+                                            <label for="pdef_effective_display" class="block text-sm font-medium text-gray-300 mb-1">Effective PDEF (from Step 1)</label>
+                                            <input type="number" step="any" id="pdef_effective_display" name="pdef_effective_display" class="calc-input" disabled>
+                                        </div>
+                                        
+                                        <div>
+                                            <label for="pdef_ignore_flat" class="block text-sm font-medium text-gray-300 mb-1">Enemy Ignore PDEF</label>
+                                            <input type="number" step="any" id="pdef_ignore_flat" name="pdef_ignore_flat" min="0" placeholder="e.g., 20" class="calc-input" required>
+                                        </div>
+                                        <div>
+                                            <label for="pdef_ignore_percent" class="block text-sm font-medium text-gray-300 mb-1">Enemy Ignore PDEF %</label>
+                                            <input type="number" step="any" id="pdef_ignore_percent" name="pdef_ignore_percent" min="0" max="100" placeholder="e.g., 5" class="calc-input" required>
+                                        </div>
+                                    </fieldset>
+
+                                    <button id="calc-pdef-final" class="calc-button w-full" disabled>Calculate Final PDEF vs. Enemy</button>
+
+                                    <div class="mt-4 p-3 bg-gray-800 border border-gray-700 rounded-md text-xs text-gray-400 space-y-1">
+                                        <p class="font-bold text-gray-300">Calculation Notes (PDEF):</p>
+                                        <p class="font-mono">Final Dmg % = abs(Ignore PDEF - Effective PDEF) * ((100 - Ignore PDEF %)/100)</p>
+                                        <p>If Final Dmg % > 0, implement DEF GAP reduction calculation.</p>
+                                        <p>If Ignore PDEF < Effective PDEF, Final Dmg % will never be 0.</p>
+                                        <p>To reduce physical damage by 100%, you need a PDEF gap of 3555 (BUT it's capped at 90%).</p>
+                                    </div>
+                                    
+                                    <div class="calc-final-result">
+                                        <span class="text-green-300">Final PDEF vs. Enemy:</span>
+                                        <span id="pdef-final-result" class="text-white">...</span>
+                                    </div>
+
+                                    
+                                    <div class="calc-final-result !bg-indigo-800 !border-indigo-500">
+                                        <span class="text-indigo-300">Resulting DMG Decrease:</span>
+                                        <span id="pdef-dmg-decrease-result" class="text-white">...</span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <h3 class="text-xl font-semibold text-white">MDEF Calculator</h3>
+                                    
+                                    <div class="space-y-2 p-4 border border-gray-700 rounded-lg">
+                                        <h4 class="text-lg font-medium text-indigo-300">Step 1: Your Effective MDEF</h4>
+                                        <div>
+                                            <label for="mdef" class="block text-sm font-medium text-gray-300 mb-1">Equipment MDEF</label>
+                                            <input type="number" step="any" id="mdef" name="mdef" min="0" placeholder="e.g., 120" class="calc-input" required>
+                                        </div>
+                                        <div>
+                                            <label for="mdef_percent" class="block text-sm font-medium text-gray-300 mb-1">Equipment MDEF %</label>
+                                            <input type="number" step="any" id="mdef_percent" name="mdef_percent" min="-99.99" placeholder="e.g., 15" class="calc-input" required>
+                                        </div>
+                                        <button id="calc-mdef-effective" class="calc-button w-full !bg-indigo-700 hover:!bg-indigo-800 text-sm py-2">Calculate Effective MDEF Only</button>
+                                        <div class="calc-result">
+                                            <span class="text-gray-400">Effective MDEF:</span>
+                                            <span id="mdef-result" class="text-white">...</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <fieldset id="mdef-step-2" class="space-y-2 p-4 border border-gray-700 rounded-lg" disabled>
+                                        <h4 class="text-lg font-medium text-indigo-300">Step 2: MDEF vs. Enemy</h4>
+                                        
+                                        <div>
+                                            <label for="mdef_effective_display" class="block text-sm font-medium text-gray-300 mb-1">Effective MDEF (from Step 1)</label>
+                                            <input type="number" step="any" id="mdef_effective_display" name="mdef_effective_display" class="calc-input" disabled>
+                                        </div>
+
+                                        <div>
+                                            <label for="mdef_ignore_flat" class="block text-sm font-medium text-gray-300 mb-1">Enemy Ignore MDEF</label>
+                                            <input type="number" step="any" id="mdef_ignore_flat" name="mdef_ignore_flat" min="0" placeholder="e.g., 10" class="calc-input" required>
+                                        </div>
+                                        <div>
+                                            <label for="mdef_ignore_percent" class="block text-sm font-medium text-gray-300 mb-1">Enemy Ignore MDEF %</label>
+                                            <input type="number" step="any" id="mdef_ignore_percent" name="mdef_ignore_percent" min="0" max="100" placeholder="e.g., 8" class="calc-input" required>
+                                        </div>
+                                    </fieldset>
+                                    
+                                    <button id="calc-mdef-final" class="calc-button w-full" disabled>Calculate Final MDEF vs. Enemy</button>
+                                    
+                                    <div class="mt-4 p-3 bg-gray-800 border border-gray-700 rounded-md text-xs text-gray-400 space-y-1">
+                                        <p class="font-bold text-gray-300">Calculation Notes (MDEF):</p>
+                                        <p class="font-mono">Final Dmg % = abs(Ignore MDEF - Effective MDEF) * ((100 - Ignore MDEF %)/100)</p>
+                                        <p>If Final Dmg % > 0, implement DEF GAP reduction calculation.</p>
+                                        <p>If Ignore MDEF < Effective MDEF, Final Dmg % will never be 0.</p>
+                                        <p>To reduce magic damage by 100%, you need an MDEF gap of 1185 (approx 3555 / 3), BUT it's capped at 90%.</p>
+                                    </div>
+
+                                    <div class="calc-final-result">
+                                        <span class="text-green-300">Final MDEF vs. Enemy:</span>
+                                        <span id="mdef-final-result" class="text-white">...</span>
+                                    </div>
+
+                                    
+                                    <div class="calc-final-result !bg-indigo-800 !border-indigo-500">
+                                        <span class="text-indigo-300">Resulting DMG Decrease:</span>
+                                        <span id="mdef-dmg-decrease-result" class="text-white">...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1 bg-gray-900 p-6 rounded-lg shadow-lg lg:self-start">
+                        <h3 class="text-xl font-bold mb-4">DEF/MDEF GAP Reference</h3>
+                        
+                        <div class="overflow-x-auto rounded-lg border border-gray-700 shadow-md">
+                                <table class="min-w-full divide-y divide-gray-700">
+                                    <thead class="bg-gray-800">
+                                        <tr>
+                                            <th scope="col" class="px-3 py-2 text-left text-xs font-semibold text-gray-300 tracking-wider">DEF GAP</th>
+                                            <th scope="col" class="px-3 py-2 text-left text-xs font-semibold text-gray-300 tracking-wider">MDEF GAP</th>
+                                            <th scope="col" class="px-3 py-2 text-left text-xs font-semibold text-gray-300 tracking-wider">DMG DECREASE</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-gray-900 divide-y divide-gray-700">
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">3130</td><td class="px-3 py-2 text-xs text-gray-400">1043.33</td><td class="px-3 py-2 text-xs text-gray-400">77.77%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">2648</td><td class="px-3 py-2 text-xs text-gray-400">882.67</td><td class="px-3 py-2 text-xs text-gray-400">75.20%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">2165</td><td class="px-3 py-2 text-xs text-gray-400">721.67</td><td class="px-3 py-2 text-xs text-gray-400">70.90%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">1855</td><td class="px-3 py-2 text-xs text-gray-400">618.33</td><td class="px-3 py-2 text-xs text-gray-400">68.40%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">1682</td><td class="px-3 py-2 text-xs text-gray-400">560.67</td><td class="px-3 py-2 text-xs text-gray-400">65.80%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">1343</td><td class="px-3 py-2 text-xs text-gray-400">447.67</td><td class="px-3 py-2 text-xs text-gray-400">64.10%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">1136</td><td class="px-3 py-2 text-xs text-gray-400">378.67</td><td class="px-3 py-2 text-xs text-gray-400">60.60%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">929</td><td class="px-3 py-2 text-xs text-gray-400">309.67</td><td class="px-3 py-2 text-xs text-gray-400">55.60%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">796</td><td class="px-3 py-2 text-xs text-gray-400">265.33</td><td class="px-3 py-2 text-xs text-gray-400">50.40%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">722</td><td class="px-3 py-2 text-xs text-gray-400">240.67</td><td class="px-3 py-2 text-xs text-gray-400">49.50%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">720</td><td class="px-3 py-2 text-xs text-gray-400">240</td><td class="px-3 py-2 text-xs text-gray-400">43.50%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">309</td><td class="px-3 py-2 text-xs text-gray-400">103</td><td class="px-3 py-2 text-xs text-gray-400">28.20%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">175</td><td class="px-3 py-2 text-xs text-gray-400">58.33</td><td class="px-3 py-2 text-xs text-gray-400">17.90%</td></tr>
+                                        <tr><td class="px-3 py-2 text-xs text-gray-400">93</td><td class="px-3 py-2 text-xs text-gray-400">31</td><td class="px-3 py-2 text-xs text-gray-400">10.20%</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+            
+        </main>
+    </div>
+
+    <audio id="background-music" loop>
+        <source src="music/theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        
+        lucide.createIcons();
+
+        
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Chakra Petch', 'sans-serif'],
+                    },
+                },
+            },
+        };
+
+        
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            .dropdown-link {
+                display: block;
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+                color: #d1d5db; /* text-gray-300 */
+                text-decoration: none;
+            }
+            .dropdown-link:hover {
+                background-color: #374151; /* bg-gray-700 */
+                color: #ffffff; /* text-white */
+            }
+            .mobile-link {
+                display: block;
+                padding: 0.5rem 1rem;
+                border-radius: 0.375rem;
+                font-size: 0.875rem;
+                color: #d1d5db; /* text-gray-300 */
+                text-decoration: none;
+            }
+            .mobile-link:hover {
+                background-color: #374151; /* bg-gray-700 */
+                color: #ffffff; /* text-white */
+            }
+            .mobile-dropdown-toggle {
+                display: block;
+                padding: 0.5rem 0.5rem;
+                border-radius: 0.375rem;
+                font-size: 1rem;
+                font-weight: 500;
+                color: #d1d5db; /* text-gray-300 */
+                text-decoration: none;
+            }
+            .mobile-dropdown-toggle:hover {
+                background-color: #374151; /* bg-gray-600 */
+                color: #ffffff; /* text-white */
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        
+        
+        document.addEventListener('DOMContentLoaded', () => {
+
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                const button = item.querySelector('button[data-target]');
+                const menu = document.getElementById(button.dataset.target);
+
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    closeAllDropdowns(menu);
+                    menu.classList.toggle('hidden');
+                });
+            });
+
+            function closeAllDropdowns(excludeMenu = null) {
+                document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                    if (menu !== excludeMenu) {
+                        menu.classList.add('hidden');
+                    }
+                });
+            }
+
+            window.addEventListener('click', () => {
+                closeAllDropdowns();
+            });
+
+
+            
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const mobileToggleButtons = document.querySelectorAll('.mobile-dropdown-toggle');
+            mobileToggleButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const targetMenu = document.getElementById(button.dataset.target);
+                    if (targetMenu) {
+                        targetMenu.classList.toggle('hidden');
+                    }
+                });
+            });
+
+            
+            const musicToggle = document.getElementById('music-toggle');
+            const mobileMusicToggleBtn = document.getElementById('mobile-music-toggle-btn');
+            const music = document.getElementById('background-music');
+            let isMusicPlaying = false; 
+
+            function toggleMusic() {
+                if (isMusicPlaying) {
+                    music.pause();
+                    isMusicPlaying = false;
+                    if (musicToggle) musicToggle.innerHTML = '<i data-lucide="volume-x" class="w-5 h-5"></i>';
+                    if (mobileMusicToggleBtn) mobileMusicToggleBtn.innerHTML = '<i data-lucide="volume-x" class="w-5 h-5"></i>';
+                    lucide.createIcons();
+                } else {
+                    music.play().then(() => {
+                        isMusicPlaying = true;
+                        if (musicToggle) musicToggle.innerHTML = '<i data-lucide="volume-2" class="w-5 h-5"></i>';
+                        if (mobileMusicToggleBtn) mobileMusicToggleBtn.innerHTML = '<i data-lucide="volume-2" class="w-5 h-5"></i>';
+                        lucide.createIcons();
+                    }).catch(e => {
+                        console.warn("Music play failed.", e);
+                    });
+                }
+            }
+
+            if (musicToggle) {
+                musicToggle.addEventListener('click', toggleMusic);
+            }
+            if (mobileMusicToggleBtn) {
+                mobileMusicToggleBtn.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    toggleMusic();
+                });
+            }
+            
+
+            
+            function updateTitleFromHash() {
+                const hash = window.location.hash.substring(1); 
+                const titleEl = document.getElementById('page-title');
+                
+                const toolNames = {
+                    "calculator": "PDEF/MDEF Calculator"
+                };
+
+                if (titleEl) {
+                    if (hash && toolNames[hash]) {
+                        titleEl.innerText = toolNames[hash];
+                    } else {
+                        
+                        titleEl.innerText = 'PDEF/MDEF Calculator';
+                    }
+                }
+            }
+            
+            window.addEventListener('hashchange', updateTitleFromHash);
+            updateTitleFromHash();
+
+            const pdefInput = document.getElementById('pdef');
+            const pdefPercentInput = document.getElementById('pdef_percent');
+            const pdefResultEl = document.getElementById('pdef-result');
+            const pdefEffectiveButton = document.getElementById('calc-pdef-effective');
+            const pdefFinalButton = document.getElementById('calc-pdef-final');
+            const pdefStep2Fieldset = document.getElementById('pdef-step-2');
+            const pdefEffectiveDisplay = document.getElementById('pdef_effective_display');
+
+            const pdefIgnoreFlatInput = document.getElementById('pdef_ignore_flat');
+            const pdefIgnorePercentInput = document.getElementById('pdef_ignore_percent');
+            const pdefFinalResultEl = document.getElementById('pdef-final-result');
+            const pdefDmgDecreaseEl = document.getElementById('pdef-dmg-decrease-result');
+
+            const mdefInput = document.getElementById('mdef');
+            const mdefPercentInput = document.getElementById('mdef_percent');
+            const mdefResultEl = document.getElementById('mdef-result');
+            const mdefEffectiveButton = document.getElementById('calc-mdef-effective');
+            const mdefFinalButton = document.getElementById('calc-mdef-final');
+            const mdefStep2Fieldset = document.getElementById('mdef-step-2');
+            const mdefEffectiveDisplay = document.getElementById('mdef_effective_display');
+
+            const mdefIgnoreFlatInput = document.getElementById('mdef_ignore_flat');
+            const mdefIgnorePercentInput = document.getElementById('mdef_ignore_percent');
+            const mdefFinalResultEl = document.getElementById('mdef-final-result');
+            const mdefDmgDecreaseEl = document.getElementById('mdef-dmg-decrease-result');
+
+            function calculateEffective(base, percent) {
+                const baseValue = parseFloat(base);
+                const percentValue = parseFloat(percent);
+
+                if (isNaN(baseValue) || isNaN(percentValue)) {
+                    return "Invalid";
+                }
+
+                const denominator = 1 + (percentValue / 100);
+
+                if (denominator === 0) {
+                    return "Error"; 
+                }
+                
+                if (baseValue === 0) {
+                    return 0; 
+                }
+
+                const result = baseValue / denominator;
+                return parseFloat(result.toFixed(2));
+            }
+
+            function calculateFinal(effectiveDef, ignoreFlat, ignorePercent) {
+                if (typeof effectiveDef === 'string' && effectiveDef.startsWith('Error')) {
+                    return "Error";
+                }
+                
+                const ignoreFlatValue = parseFloat(ignoreFlat); 
+                const ignorePercentValue = parseFloat(ignorePercent); 
+
+                if (isNaN(ignoreFlatValue) || isNaN(ignorePercentValue)) {
+                    return "Invalid";
+                }
+
+                const baseDef = effectiveDef - ignoreFlatValue;
+                const percentMultiplier = 1 - (ignorePercentValue / 100);
+                
+                const result = baseDef * percentMultiplier;
+                
+                return result < 0 ? 0 : result.toFixed(2);
+            }
+
+            function getPdefDmgDecrease(gap) {
+
+                const tiers = [
+                    [0, 0],
+                    [93, 10.20],
+                    [175, 17.90],
+                    [309, 28.20],
+                    [720, 43.50],
+                    [722, 49.50],
+                    [796, 50.40],
+                    [929, 55.60],
+                    [1136, 60.60],
+                    [1343, 64.10],
+                    [1682, 65.80],
+                    [1855, 68.40],
+                    [2165, 70.90],
+                    [2648, 75.20],
+                    [3130, 77.77],
+                    [3555, 90]
+                ];
+
+                if (gap >= tiers[tiers.length - 1][0]) {
+                    return "90.00% (Capped)";
+                }
+                if (gap < tiers[1][0]) {
+                    return "0.00%";
+                }
+
+                for (let i = 1; i < tiers.length; i++) {
+                    const [x1, y1] = tiers[i-1];
+                    const [x2, y2] = tiers[i];
+
+                    if (gap >= x1 && gap <= x2) {
+                        const y = y1 + ((gap - x1) * (y2 - y1)) / (x2 - x1);
+                        return `${y.toFixed(2)}%`;
+                    }
+                }
+                
+                return "0.00%";
+            }
+
+            function getMdefDmgDecrease(gap) {
+
+                const tiers = [
+                    [0, 0],
+                    [31, 10.20],
+                    [58.33, 17.90],
+                    [103, 28.20],
+                    [240, 43.50],
+                    [240.67, 49.50],
+                    [265.33, 50.40],
+                    [309.67, 55.60],
+                    [378.67, 60.60],
+                    [447.67, 64.10],
+                    [560.67, 65.80],
+                    [618.33, 68.40],
+                    [721.67, 70.90],
+                    [882.67, 75.20],
+                    [1043.33, 77.77],
+                    [1185, 90]
+                ];
+
+                if (gap >= tiers[tiers.length - 1][0]) {
+                    return "90.00% (Capped)";
+                }
+                if (gap < tiers[1][0]) {
+                    return "0.00%";
+                }
+                for (let i = 1; i < tiers.length; i++) {
+                    const [x1, y1] = tiers[i-1];
+                    const [x2, y2] = tiers[i];
+
+                    if (gap >= x1 && gap <= x2) {
+                        const y = y1 + ((gap - x1) * (y2 - y1)) / (x2 - x1);
+                        return `${y.toFixed(2)}%`;
+                    }
+                }
+
+                return "0.00%";
+            }
+
+            pdefEffectiveButton.addEventListener('click', () => {
+                const isBaseValid = pdefInput.reportValidity();
+                if (!isBaseValid) {
+                    return;
+                }
+                const isPercentValid = pdefPercentInput.reportValidity();
+                if (!isPercentValid) { 
+                    return;
+                }
+                const effectivePdef = calculateEffective(pdefInput.value, pdefPercentInput.value);
+                pdefResultEl.innerText = effectivePdef;
+
+                if (typeof effectivePdef === 'number') {
+                    pdefEffectiveDisplay.value = effectivePdef;
+                    pdefStep2Fieldset.disabled = false;
+                    pdefFinalButton.disabled = false;
+                } else {
+                    pdefEffectiveDisplay.value = '';
+                    pdefStep2Fieldset.disabled = true;
+                    pdefFinalButton.disabled = true;
+                    pdefFinalResultEl.innerText = "..."; 
+                    pdefDmgDecreaseEl.innerText = "..."; 
+                }
+            });
+
+            pdefFinalButton.addEventListener('click', () => {
+                const isIgnoreFlatValid = pdefIgnoreFlatInput.reportValidity();
+                if (!isIgnoreFlatValid) {
+                    pdefFinalResultEl.innerText = "...";
+                    pdefDmgDecreaseEl.innerText = "...";
+                    return;
+                }
+                const isIgnorePercentValid = pdefIgnorePercentInput.reportValidity();
+                if (!isIgnorePercentValid) {
+                    pdefFinalResultEl.innerText = "...";
+                    pdefDmgDecreaseEl.innerText = "...";
+                    return;
+                }
+
+                const effectivePdef = parseFloat(pdefEffectiveDisplay.value);
+                    
+                const finalPdef = calculateFinal(
+                    effectivePdef, 
+                    pdefIgnoreFlatInput.value, 
+                    pdefIgnorePercentInput.value
+                );
+                pdefFinalResultEl.innerText = finalPdef;
+
+                const dmgDecrease = getPdefDmgDecrease(parseFloat(finalPdef));
+                pdefDmgDecreaseEl.innerText = dmgDecrease;
+            });
+
+            mdefEffectiveButton.addEventListener('click', () => {
+                const isBaseValid = mdefInput.reportValidity();
+                if (!isBaseValid) {
+                    return;
+                }
+                const isPercentValid = mdefPercentInput.reportValidity();
+                if (!isPercentValid) {
+                    return;
+                }
+
+                const effectiveMdef = calculateEffective(mdefInput.value, mdefPercentInput.value);
+                mdefResultEl.innerText = effectiveMdef;
+
+                if (typeof effectiveMdef === 'number') {
+                    mdefEffectiveDisplay.value = effectiveMdef;
+                    mdefStep2Fieldset.disabled = false;
+                    mdefFinalButton.disabled = false;
+                } else {
+                    mdefEffectiveDisplay.value = '';
+                    mdefStep2Fieldset.disabled = true;
+                    mdefFinalButton.disabled = true;
+                    mdefFinalResultEl.innerText = "...";
+                    mdefDmgDecreaseEl.innerText = "...";
+                }
+            });
+            
+            mdefFinalButton.addEventListener('click', () => {
+                const isIgnoreFlatValid = mdefIgnoreFlatInput.reportValidity();
+                if (!isIgnoreFlatValid) {
+                    mdefFinalResultEl.innerText = "...";
+                    mdefDmgDecreaseEl.innerText = "...";
+                    return;
+                }
+                const isIgnorePercentValid = mdefIgnorePercentInput.reportValidity();
+                if (!isIgnorePercentValid) {
+                    mdefFinalResultEl.innerText = "...";
+                    mdefDmgDecreaseEl.innerText = "...";
+                    return;
+                }
+                const effectiveMdef = parseFloat(mdefEffectiveDisplay.value);
+
+                const finalMdef = calculateFinal(
+                    effectiveMdef, 
+                    mdefIgnoreFlatInput.value, 
+                    mdefIgnorePercentInput.value
+                );
+                mdefFinalResultEl.innerText = finalMdef;
+
+                const dmgDecrease = getMdefDmgDecrease(parseFloat(finalMdef));
+                mdefDmgDecreaseEl.innerText = dmgDecrease;
+            });
+
+            function createInputLocker(inputs, step2Fieldset, finalButton, finalResultEl, dmgDecreaseEl) {
+                inputs.forEach(input => {
+                    input.addEventListener('input', () => {
+                        step2Fieldset.disabled = true;
+                        finalButton.disabled = true;
+                        finalResultEl.innerText = "...";
+                        dmgDecreaseEl.innerText = "...";
+                    });
+                });
+            }
+            
+            createInputLocker(
+                [pdefInput, pdefPercentInput], 
+                pdefStep2Fieldset, 
+                pdefFinalButton, 
+                pdefFinalResultEl,
+                pdefDmgDecreaseEl
+            );
+            createInputLocker(
+                [mdefInput, mdefPercentInput], 
+                mdefStep2Fieldset, 
+                mdefFinalButton,
+                mdefFinalResultEl,
+                mdefDmgDecreaseEl
+            );
+
+        });
+    </script>
+</body>
+</html>
